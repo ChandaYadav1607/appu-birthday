@@ -146,7 +146,7 @@ localMessage.classList.add("show");
         if (poppedCount === balloons.length) {
             nextPartyButton.style.display = "inline-block";
             balloonMessage.textContent =
-                "You popped them all! Now let's celebrate, Appu! 💗";
+                "You popped them all! Yayyyy!!! Now let's celebrate!!! 💗";
         }
 
     });
@@ -211,42 +211,79 @@ confettiButton.addEventListener("click", () => {
     createConfetti();
 
     partyMessage.textContent =
-        "Wishing you endless happiness, laughter and magic! 💗";
+        "May life always surprise you with beautiful moments and a thousand little reasons to smile. 💗";
 
     scrapbookButton.style.display = "inline-block";
 
 });
 
-// ===== OPEN PHOTO SCRAPBOOK =====
+// ===== PARTY TO APPU'S PHOTO GALLERY =====
 
 const nextToScrapbook = document.getElementById("nextToScrapbook");
-const scrapbookScreen = document.getElementById("scrapbookScreen");
+const herGalleryScreen = document.getElementById("herGalleryScreen");
 
 nextToScrapbook.addEventListener("click", () => {
+
     document.querySelector(".party-screen").style.display = "none";
+    herGalleryScreen.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+// ===== APPU'S PHOTO GALLERY TO OUR SCRAPBOOK =====
+
+const nextToOurScrapbook = document.getElementById("nextToOurScrapbook");
+const scrapbookScreen = document.getElementById("scrapbookScreen");
+
+nextToOurScrapbook.addEventListener("click", () => {
+
+    herGalleryScreen.style.display = "none";
     scrapbookScreen.style.display = "block";
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
+
 });
 
 // ===== OPEN FINAL BIRTHDAY LETTER =====
 
-const nextToLetter = document.getElementById("nextToLetter");
-const letterScreen = document.getElementById("letterScreen");
 
+// ===== SCRAPBOOK TO VIDEO MEMORIES =====
+
+const nextToLetter = document.getElementById("nextToLetter");
+const videoMemoriesScreen = document.getElementById("videoMemoriesScreen");
+const letterScreen = document.getElementById("letterScreen");
 nextToLetter.addEventListener("click", () => {
+
     scrapbookScreen.style.display = "none";
+    videoMemoriesScreen.style.display = "block";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+// ===== VIDEO MEMORIES TO BIRTHDAY LETTER =====
+
+const nextToLetterFromVideos = document.getElementById("nextToLetterFromVideos");
+
+nextToLetterFromVideos.addEventListener("click", () => {
+
+    videoMemoriesScreen.style.display = "none";
     letterScreen.style.display = "block";
 
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
-});
 
+});
 // ===== OPEN THE BIRTHDAY ENVELOPE =====
 
 const openLetter = document.getElementById("openLetter");

@@ -930,8 +930,7 @@ h1 span {
 .birthday-screen,
 .balloon-screen,
 .party-screen,
-.scrapbook-screen,
-.letter-screen {
+.scrapbook-screen {
     animation: screenFadeIn 0.8s ease;
 }
 /* ===== FINAL BIRTHDAY SCREEN ===== */
@@ -1308,6 +1307,7 @@ h1 span {
         padding: 25px 20px;
     }
 
+
     .lock-panel h1 {
         font-size: 1.9rem;
     }
@@ -1315,5 +1315,218 @@ h1 span {
     .key {
         width: 58px;
         height: 58px;
+    }
+}
+
+/* ===== APPU'S PERSONAL PHOTO GALLERY ===== */
+
+.her-gallery-screen {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 30px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #ffe4ef, #f0e4ff, #fff0f5);
+    text-align: center;
+    animation: screenFadeIn 0.8s ease;
+}
+
+.her-gallery-heading h1 {
+    color: #bd5487;
+    font-size: 2.8rem;
+    margin-bottom: 12px;
+}
+
+.her-gallery-heading p {
+    color: #98617f;
+    font-size: 1.05rem;
+    margin-bottom: 50px;
+}
+
+.her-gallery-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 45px;
+}
+
+.her-photo-card {
+    background: white;
+    padding: 15px 15px 25px;
+    border-radius: 5px;
+    box-shadow: 0 12px 30px rgba(160, 90, 130, 0.18);
+    transform: rotate(-2deg);
+    transition: all 0.4s ease;
+}
+
+.her-photo-card:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.her-photo-card:hover {
+    transform: rotate(0deg) translateY(-8px);
+    box-shadow: 0 18px 35px rgba(160, 90, 130, 0.25);
+}
+
+.her-photo-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 3px;
+    display: block;
+}
+
+.her-photo-card p {
+    color: #a94f7c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    margin: 20px 5px 0;
+    line-height: 1.7;
+}
+
+.her-gallery-footer {
+    margin-top: 55px;
+    color: #a94f7c;
+    font-size: 1.1rem;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .her-gallery-screen {
+        padding: 40px 18px;
+    }
+
+    .her-gallery-heading h1 {
+        font-size: 2rem;
+    }
+
+    .her-gallery-heading p {
+        font-size: 0.9rem;
+        margin-bottom: 35px;
+    }
+
+    .her-gallery-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        max-width: 400px;
+    }
+
+    .her-photo-card img {
+        height: 320px;
+    }
+
+    .her-photo-card p {
+        font-size: 0.9rem;
+    }
+}
+
+/* ===== VIDEO MEMORIES SCREEN ===== */
+
+.video-memories-screen {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 30px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #ffe4ef, #eee2ff, #fff0f5);
+    text-align: center;
+    animation: screenFadeIn 0.8s ease;
+}
+
+.video-heading h1 {
+    color: #bd5487;
+    font-size: 2.8rem;
+    margin: 12px 0;
+}
+
+.video-heading > p:last-child {
+    color: #98617f;
+    font-size: 1.05rem;
+    margin-bottom: 50px;
+}
+
+.video-gallery {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.video-card {
+    background: white;
+    padding: 15px 15px 22px;
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(160, 90, 130, 0.18);
+    transform: rotate(-1deg);
+    transition: all 0.4s ease;
+}
+
+.video-card:nth-child(even) {
+    transform: rotate(1deg);
+}
+
+.video-card:hover {
+    transform: rotate(0deg) translateY(-7px);
+    box-shadow: 0 18px 35px rgba(160, 90, 130, 0.25);
+}
+
+.video-card video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    display: block;
+    border-radius: 4px;
+    background: #f5e1eb;
+}
+
+.video-card p {
+    color: #a94f7c;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 18px 5px 0;
+}
+
+.video-footer {
+    margin-top: 55px;
+    color: #a94f7c;
+    font-size: 1.05rem;
+}
+
+.video-footer button {
+    margin-top: 20px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 650px) {
+
+    .video-memories-screen {
+        padding: 40px 18px;
+    }
+
+    .video-heading h1 {
+        font-size: 2rem;
+    }
+
+    .video-heading > p:last-child {
+        font-size: 0.9rem;
+        margin-bottom: 35px;
+    }
+
+    .video-gallery {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        max-width: 420px;
+    }
+
+    .video-card p {
+        font-size: 0.9rem;
+    }
+
+    .video-footer {
+        font-size: 0.9rem;
     }
 }
